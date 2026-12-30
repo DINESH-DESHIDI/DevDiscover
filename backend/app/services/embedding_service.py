@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import math
-from typing import Optional
-from sentence_transformers import SentenceTransformer
+from typing import TYPE_CHECKING, Optional
 
 from app.config import Settings, get_logger, get_settings
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 logger = get_logger(__name__)
 
@@ -26,6 +28,8 @@ class EmbeddingService:
 
     def load_model(self) -> SentenceTransformer:
         if self._model is None:
+            from sentence_transformers import SentenceTransformer
+
             logger.info("Loading embedding model: %s", self.model_name)
             self._model = SentenceTransformer(self.model_name)
         return self._model
