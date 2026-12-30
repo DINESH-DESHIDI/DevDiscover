@@ -1,6 +1,6 @@
 """Protected collection management endpoints."""
 
-import hmac
+import secrets
 from typing import Optional
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, status
 
@@ -20,7 +20,7 @@ def _verify_admin_key(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Manual collection trigger is disabled until ADMIN_API_KEY is configured in backend/.env.",
         )
-    if not hmac.compare_digest(x_admin_key or "", expected):
+    if not x_admin_key or not secrets.compare_digest(x_admin_key, expected):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing X-Admin-Key header.",

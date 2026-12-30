@@ -53,9 +53,9 @@ class Settings(BaseSettings):
     )
 
     @property
-    def cors_origins_list(self) -> list[str]:
-        """Parse comma-separated CORS origins cleanly."""
-        return [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
+    def cors_origin_list(self) -> list[str]:
+        """Parse comma-separated CORS_ORIGINS into a clean list."""
+        return [origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()]
 
     def missing_credentials(self) -> list[str]:
         """Return names of recommended credentials that are currently unset."""

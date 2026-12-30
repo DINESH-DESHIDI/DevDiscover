@@ -1,19 +1,21 @@
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=8000
 
 WORKDIR /app
 
-# Create non-root user for security
-RUN useradd --create-home --shell /bin/bash appuser
+# Create a non-root user for container security
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
-COPY . .
-RUN chown -R appuser:appuser /app
+COPY app ./app
 
+RUN chown -R appuser:appgroup /app
 USER appuser
 
 EXPOSE 8000
